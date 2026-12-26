@@ -677,6 +677,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 </template>
 <script>
+document.addEventListener("submit", (e) => {
+  const form = e.target.closest("form");
+  if (!form) return;
+  e.preventDefault();
+
+  const lines = [];
+  form.querySelectorAll("input, select, textarea").forEach((el) => {
+    const val = (el.value || "").trim();
+    if (!val || el.type === "submit" || el.type === "button") return;
+    if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
+
+    const label = el.labels?.[0]?.innerText.trim() || el.placeholder || el.name || el.id || "Detail";
+    lines.push(`${label}: ${val}`);
+  });
+
+  const text = encodeURIComponent(
+    "Hello Dr. Pooja's Clinic, I would like to book an appointment:\n\n" + lines.join("\n")
+  );
+  window.open(`https://wa.me/918866561966?text=${text}`, "_blank", "noopener");
+});
+</script>
+<script>
 (function () {
   if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) return;
   var template = document.getElementById('mobile-layout-template');
