@@ -1035,6 +1035,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 </template>
 <script>
+document.addEventListener("click", (e) => {
+  const root = e.target.closest("[data-mobile-root], #mobile-layout-root, body") || document;
+
+  const toggle = e.target.closest("#mobile-menu-toggle, [data-menu-toggle]");
+  if (toggle) {
+    const drawer = root.querySelector("#mobile-menu, [data-mobile-menu]");
+    if (!drawer) return;
+    const isHidden = drawer.hasAttribute("hidden");
+    drawer.toggleAttribute("hidden", !isHidden);
+    toggle.setAttribute("aria-expanded", String(isHidden));
+    return;
+  }
+
+  const tab = e.target.closest(".filter-tab");
+  if (!tab) return;
+  const filter = tab.getAttribute("data-filter");
+  const tabs = root.querySelectorAll(".filter-tab");
+  const sections = root.querySelectorAll(".treatment-section");
+
+  tabs.forEach((btn) => {
+    btn.classList.remove("bg-light-primary", "text-light-on-primary");
+    btn.classList.add("border", "border-light-outline-variant", "bg-light-surface-container-lowest", "text-light-on-surface");
+  });
+  tab.classList.remove("border", "border-light-outline-variant", "bg-light-surface-container-lowest", "text-light-on-surface");
+  tab.classList.add("bg-light-primary", "text-light-on-primary");
+
+  sections.forEach((sec) => {
+    if (filter === "all" || sec.getAttribute("data-category") === filter) {
+      sec.removeAttribute("hidden");
+    } else {
+      sec.setAttribute("hidden", "");
+    }
+  });
+});
+</script>
+<script>
 (function () {
   if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) return;
   var template = document.getElementById('mobile-layout-template');
