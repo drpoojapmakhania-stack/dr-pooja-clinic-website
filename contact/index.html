@@ -373,7 +373,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <textarea id="patient-note" rows="3" placeholder="તમારી સમસ્યા અથવા અનુકૂળ દિવસ વિશે લખો..." class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"></textarea>
               </label>
 
-              <div class="md:col-span-2 flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <div class="md:col-span-2 flex flex-wrap items-center gap-gutter-md pt-gutter-xs"> <a
+    href="tel:+918866561966"
+    class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-3.5 font-label text-label-lg transition-colors hover:bg-light-surface-container-low"
+  >
+    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+    <span data-design-text-token="label-lg">કૉલ કરો (Call)</span>
+  </a>
                 <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
                   <span data-design-text-token="label-lg">એપોઇન્ટમેન્ટ વિનંતી મોકલો</span>
                 </button>
@@ -676,14 +682,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 </template>
-<a
-  href="tel:+918866561966"
-  class="inline-flex items-center justify-center gap-2 rounded-full border border-[#6f1a7a] bg-white px-6 py-3.5 text-sm font-medium text-[#6f1a7a] hover:bg-[#faf3fb]"
->
-  <span>📞</span>
-  <span>કૉલ કરો (Call)</span>
-</a>
-<div class="mt-3 flex flex-col gap-2 sm:flex-row">
+  
   <a
     href="tel:+918866561966"
     class="inline-flex flex-1 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-5 py-3 font-label text-label-md text-light-on-surface"
