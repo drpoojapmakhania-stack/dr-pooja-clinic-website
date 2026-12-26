@@ -677,6 +677,76 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 </template>
 <script>
+(function () {
+  const WHATSAPP_NUMBER = "918866561966";
+
+  function collectFields(container) {
+    const lines = [];
+    container.querySelectorAll("input, select, textarea").forEach((el) => {
+      if (el.type === "submit" || el.type === "button" || el.type === "hidden") return;
+      if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
+      const val = (el.value || "").trim();
+      if (!val) return;
+      const label =
+        (el.labels && el.labels[0] && el.labels[0].innerText.trim()) ||
+        el.getAttribute("aria-label") ||
+        el.placeholder ||
+        el.name ||
+        el.id ||
+        "Detail";
+      lines.push(`${label}: ${val}`);
+    });
+    return lines;
+  }
+
+  function openWhatsApp(container) {
+    const lines = collectFields(container);
+    const msg = lines.length
+      ? "Hello Dr. Pooja's Clinic, I would like to book an appointment:\n\n" + lines.join("\n")
+      : "Hello Dr. Pooja's Clinic, I would like to book an appointment.";
+    window.location.assign(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`);
+  }
+
+  // 1. Intercept form submits in capture phase (works on desktop & mobile)
+  document.addEventListener("submit", (e) => {
+    const form = e.target.closest("form");
+    if (!form) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openWhatsApp(form);
+  }, true);
+
+  // 2. Intercept booking clicks even if the button is outside <form> or type="button"
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+    if (!btn) return;
+
+    // Mobile menu toggle (if present on this page)
+    if (btn.matches("#mobile-menu-toggle, [data-menu-toggle]")) {
+      const root = btn.closest("[data-mobile-root], body") || document;
+      const drawer = root.querySelector("#mobile-menu, [data-mobile-menu]");
+      if (drawer) {
+        const isHidden = drawer.hasAttribute("hidden");
+        drawer.toggleAttribute("hidden", !isHidden);
+        btn.setAttribute("aria-expanded", String(isHidden));
+      }
+      return;
+    }
+
+    const label = (btn.innerText || btn.value || btn.getAttribute("aria-label") || "").trim();
+    if (/એપોઇન્ટમેન્ટ બુક કરો|બુક કરો|book appointment|book now/i.test(label)) {
+      const box = btn.closest("form, #book-appointment, section, .rounded-xl, .rounded-lg, .rounded-md");
+      if (box && box.querySelector("input, textarea, select")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        openWhatsApp(box);
+      }
+    }
+  }, true);
+})();
+</script>
+
+<script>
 document.addEventListener("submit", (e) => {
   const form = e.target.closest("form");
   if (!form) return;
